@@ -73,12 +73,25 @@ print(f"La tensió mitjana és: {tensio_mitjana} V")
 # resistencies = [100, 220, 470, 1000]
 # Fent servir la llei d'Ohm (I = V / R) i un bucle for, calcula i imprimeix
 # el corrent que circula per cada resistència, en ampers.
+print("\nExercici 7:")
+resistencies = [100, 220, 470, 1000]
+tensio = 12
+for resistencia in resistencies:
+  corrent = tensio / resistencia
+  print(f"Resistència {resistencia} Ω -> Corrent: {corrent:.4f} A")
 
 # Exercici 8: Mostres que superen el llindar de soroll
 # Un receptor ha mesurat aquests nivells de soroll (en dBm):
 # nivells_soroll = [-92, -85, -78, -95, -81, -88]
 # Compta, amb un bucle for, quantes mostres superen el llindar de -80 dBm
 # (és a dir, tenen un valor més gran que -80) i imprimeix el resultat.
+print("\nExercici 8:")
+nivells_soroll = [-92, -85, -78, -95, -81, -88]
+comptador_soroll = 0
+for nivell in nivells_soroll:
+  if nivell > -80:
+    comptador_soroll += 1
+print(f"Mostres que superen els -80 dBm: {comptador_soroll}")
 
 # Exercici 9: Càlcul de la taxa d'error de bits
 # Compara els bits transmesos i rebuts:
@@ -86,9 +99,24 @@ print(f"La tensió mitjana és: {tensio_mitjana} V")
 # bits_rebuts =     [1, 0, 0, 1, 0, 1, 1, 0]
 # Fent servir un bucle for i els índexs de les llistes, compta quants bits
 # són diferents. Calcula i imprimeix la taxa d'error (bits diferents / total de bits).
+print("\nExercici 9:")
+bits_transmesos = [1, 0, 1, 1, 0, 0, 1, 0]
+bits_rebuts =     [1, 0, 0, 1, 0, 1, 1, 0]
+bits_diferents = 0
+for i in range(len(bits_transmesos)):
+  if bits_transmesos[i] != bits_rebuts[i]:
+    bits_diferents += 1
+taxa_error = bits_diferents / len(bits_transmesos)
+print(f"Bits diferents: {bits_diferents}")
+print(f"Taxa d'error de bits (BER): {taxa_error}")
 
 # Exercici 10: Període d'un senyal
 # Donades les freqüències següents, en hertzs:
 # frequencies = [50, 100, 500, 1000]
 # Fent servir un bucle for, calcula el període de cada senyal amb la fórmula
 # T = 1 / f i imprimeix cada freqüència amb el seu període en segons.
+print("\nExercici 10:")
+frequencies = [50, 100, 500, 1000]
+for freq in frequencies:
+  periode = 1 / freq
+  print(f"Freqüència: {freq} Hz -> Període: {periode} s")
